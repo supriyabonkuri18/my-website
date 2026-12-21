@@ -1,0 +1,366 @@
+What is Git?
+
+Git is a distributed version control system that helps developers track changes in files over time.
+
+    Version control means Git saves the history of every change.
+    Distributed means every developer has a complete copy of the project.
+
+👉 Because everything is stored locally, Git works even without an internet connection. You can edit files, save versions, and view history offline.
+PART 0: Create a Project Directory
+
+Open the terminal or command prompt and run the following commands:
+
+mkdir my-website
+cd my-website
+
+mkdir my-website creates a new folder named my-website.
+cd my-website moves you inside that folder.
+📌 At this point, this is just a normal folder. Git is not active yet.
+Check Folder Contents
+ls
+
+This command lists the files inside the current folder. Since nothing is created yet, the directory is empty.
+Expected Output: No files shown (empty directory)
+PART 1: Converting Folder into Git Repository
+Step 1: Initialize Git Repository
+
+git init
+
+This command tells Git to start tracking this folder. After running it, the folder becomes a Git repository.
+
+What Git Does Internally:
+
+    Creates a hidden .git folder to store all Git data
+    Sets up Git’s internal database to track changes
+    Creates a default branch (main or master)
+
+📌 From this point on, Git monitors this folder. Every change can now be tracked and saved.
+
+Output:
+Initialized empty Git repository in /my-website/.git/
+This confirms Git is successfully initialized.
+Step 2: Check Git Status
+
+The git status command shows the current state of your Git repository. It tells you which branch you are on and whether there are files to commit.
+
+git status
+
+Expected Output:
+
+On branch master
+No commits yet
+nothing to commit
+
+Meaning:
+
+    Git is active and the folder is now a repository
+    No files tracked because nothing is added yet
+    No commits created, so the history is still empty
+
+📌 This confirms Git is ready and waiting for your first files.
+
+When you run ls -a in a new Git repo, you may see:
+
+./  ../  .git/
+
+    ./ → current directory
+    ../ → parent directory
+    .git/ → hidden folder containing Git data (commits, branches, config)
+
+✅ Even if no files are tracked, the presence of .git/ makes it a valid Git repository.
+PART 2: Creating Files & Tracking Changes
+Step 3: Create First File
+
+Create a new file named index.html in your project folder.
+
+touch index.html
+
+Add some basic content to the file:
+
+<h1>Welcome</h1>
+
+📌 At this point, the file exists in your folder but Git is not tracking it yet.
+Step 4: Check Status (Untracked File)
+
+Use git status to see what Git sees:
+
+git status
+
+Expected Output:
+
+Untracked files:
+  index.html
+
+Meaning:
+
+    Git has detected the file in the folder
+    It is currently untracked
+    No commits include this file yet
+
+📌 Next, you will add the file to start tracking changes.
+Step 5: Add File to Staging Area
+
+To start tracking the file, add it to Git’s staging area:
+
+git add index.html
+git status
+
+Expected Output:
+
+Changes to be committed:
+  new file: index.html
+
+📌 File moved from Working Directory → Staging Area
+Step 6: Commit the File
+
+Save a snapshot of your file to the repository history:
+
+git commit -m "Initial commit with index.html"
+
+Expected Output:
+
+1 file changed, 1 insertion(+)
+
+📌 Now:
+
+    Snapshot of the file is saved
+    Commit history is created
+    Working tree is clean (nothing to commit)
+
+PART 3: Editing Files & Viewing Differences
+Step 7: Modify File Again
+
+Edit index.html to add more content:
+
+<h1>Welcome</h1>
+<p>Home page</p>
+
+📌 You have now changed the file, but Git hasn’t recorded these changes yet.
+Step 8: Check Status
+
+See what Git detects:
+
+git status
+
+Expected Output:
+
+modified: index.html
+
+📌 Git knows the file is modified but not staged yet.
+Step 9: View Differences
+
+Check what exactly has changed:
+
+git diff
+
+Meaning:
+
+    Shows changes line by line
+    Red lines = removed/old content
+    Green lines = added/new content
+
+Step 10: Stage & Commit Changes
+
+Add the changes to staging and save a new commit:
+
+git add index.html
+git commit -m "Added homepage content"
+
+📌 Git now has a new snapshot with the updated content and the working tree is clean again.
+PART 4: Working with Multiple Files
+Step 11: Create Another File
+
+Create a new file contacts.txt and check Git status:
+
+touch contacts.txt
+git status
+
+Expected Output:
+
+Untracked files:
+  contacts.txt
+
+📌 Git sees the new file but it is not tracked yet.
+Step 12: Stage and Commit New File
+
+Add the file to the staging area and create a commit:
+
+git add contacts.txt
+git commit -m "Added contacts file"
+
+📌 Now the file is tracked, and a snapshot is saved in the repository history.
+Step 13: Compare Changes (contacts.txt)
+
+After adding content Laxmi 987654321 to contacts.txt, use git diff to view changes across files:
+
+    1. git diff – shows changes in the working directory not yet staged:
+
+    git diff
+
+    @@ -0,0 +1 @@
+    +Laxmi 987654321
+    \ No newline at end of file
+
+    2. git diff --staged – shows changes staged for the next commit:
+
+    git add contacts.txt
+    git diff --staged
+
+    @@ -0,0 +1 @@
+    +Laxmi 987654321
+    \ No newline at end of file
+
+    3. git diff HEAD – shows all changes compared to the last commit:
+
+    git diff HEAD
+
+    @@ -0,0 +1 @@
+    +Laxmi 987654321
+    \ No newline at end of file
+
+📌 These commands help you review changes to contacts.txt before committing.
+Command 	Comparison / Usage
+git diff 	Working directory vs staging area (shows unstaged changes)
+git diff --staged 	Staging area vs last commit (shows staged changes)
+git diff HEAD 	Working directory vs last commit (shows all changes)
+📌 These examples help you understand how to inspect changes for multiple files before committing.
+PART 5: Renaming & Restoring Files
+Step 14: Rename File
+
+After renaming contacts.txt to contacts.html using:
+
+mv contacts.txt contacts.html
+
+Running git status may show something like this:
+
+On branch master
+Changes to be committed:
+  (use "git restore --staged ..." to unstage)
+        modified:   contacts.txt
+
+Changes not staged for commit:
+  (use "git add/rm ..." to update what will be committed)
+  (use "git restore ..." to discard changes in working directory)
+        deleted:    contacts.txt
+
+Untracked files:
+  (use "git add ..." to include in what will be committed)
+        contacts.html
+
+Explanation:
+
+    contacts.txt appears as "modified" and "deleted" → Git sees that the original file content is gone (deleted in working directory) but was previously tracked.
+    contacts.html appears as "untracked" → Git recognizes it as a new file and will not track it until you git add contacts.html.
+
+📌 Git does not automatically detect renames unless you stage the new file and commit.
+Step 15: Stage Rename & Commit
+
+To track the renamed file properly, Add the renamed file to staging and commit the change:
+
+git add contacts.html
+git add contacts.txt
+git commit -m "Renamed contacts file to HTML"
+
+📌 Git detects the rename based on content similarity and updates the history.
+Step 16: Undo Changes Safely
+
+If you want to undo changes or remove staged changes safely without affecting commit history:
+
+git restore contacts.html
+git restore --staged contacts.html
+
+📌 git restore restores the file content to the last committed state.
+📌 --staged removes the file from the staging area without deleting your edits permanently.
+PART 6: Branching (Feature Development)
+Step 17: Create Feature Branch
+
+Create a new branch called loginFeature and switch to it:
+
+git checkout -b loginFeature
+
+📌 A new branch is created and activated. You can now work on features independently of master.
+Step 18: Create Login Feature
+
+Create the folder and file for the login feature:
+
+mkdir login
+cd login
+touch login.html
+cd ..
+
+📌 The login folder and file are created in the feature branch only.
+Step 19: Check Status & Commit
+
+Stage all changes and commit:
+
+git status
+git add .
+git commit -m "Login feature added"
+
+📌 The login feature is now saved in the loginFeature branch.
+Step 20: Switch Back to Master
+
+Go back to master branch:
+
+git checkout master
+
+Check the files:
+
+ls
+
+📌 The login folder does not exist in master. Changes in feature branches are isolated.
+Step 21: Fix Bug in Master
+
+Edit index.html to fix a bug, then stage and commit:
+
+git add index.html
+git commit -m "Bug fix in homepage"
+
+📌 Bug fix is saved only in master branch.
+Step 22: Switch Back to Feature Branch
+
+git checkout loginFeature
+
+📌 The bug fix from master is not present in this branch yet.
+Step 23: Merge Feature into Master
+
+Bring the login feature into master branch:
+
+git checkout master
+git merge loginFeature
+
+📌 The loginFeature branch is merged into master.
+📌 Now the login feature is part of master while preserving history.
+PART 7: Creating Remote Repository (GitHub)
+Step 24: Create Remote Repository on GitHub
+
+Follow these steps to create a new repository on GitHub:
+
+    Open GitHub
+    Click New Repository
+    Repository Name: my-website
+    Do NOT initialize with README
+    Click Create
+
+📌 GitHub provides a repository URL (HTTPS or SSH) to connect your local repository.
+Step 25: Connect Local Repo to Remote
+
+Link your local Git repository to the GitHub remote:
+
+git remote add origin https://github.com/username/my-website.git
+git remote -v
+
+📌 Local repository is now linked to GitHub.
+📌 git remote -v shows the remote URL(s) associated with the repository.
+Step 26: Push Local Code to GitHub
+
+Upload your commits from local master branch to GitHub:
+
+git push -u origin master
+
+Explanation:
+
+    Uploads all commits from local repository to GitHub
+    -u sets the default upstream branch so future git push and git pull can be used without specifying the remote
+
+📌 After this, your code is safely stored on GitHub and can be accessed from anywhere. 
